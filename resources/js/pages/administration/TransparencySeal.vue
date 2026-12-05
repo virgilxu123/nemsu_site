@@ -628,6 +628,15 @@ const transparencySections: TransparencySection[] = [
             { label: '2021 FOI Reports', href: 'https://docs.google.com/spreadsheets/d/1HQUNHkxSsrr5YRp2idNBvh3Sse3VauU3/edit?usp=sharing' },
         ],
     },
+    {
+        code: 'XI',
+        title: 'Proposed Budget',
+        navigationTitle: 'Proposed Budget',
+        description: 'Proposed institutional budget submissions and related budget documents.',
+        items: [
+            { label: 'NEMSU FY 2027 Proposed Budget', href: 'https://drive.google.com/file/d/15yYd-0eMDCKlkkTOI76RWmADg7f3MbuS/view?usp=sharing' },
+        ],
+    },
 ];
 
 const groupDocumentsByYear = (items: SectionItem[]): DocumentGroup[] => {

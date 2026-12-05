@@ -44,7 +44,7 @@ test('transparency seal preserves the supplied BAR reports by year and quarter',
         2026 => [
             'https://drive.google.com/file/d/1OZ4TMkeETanc9dsqQHqcPh3yfb-VS4lF/view?usp=sharing',
             'https://drive.google.com/file/d/1HmwN4qMOzYMLirIy6whrENwG5uIGSqCv/view?usp=sharing',
-            null,
+            'https://drive.google.com/file/d/1pw_II-0lYtZFAjTJglBBIPE63RsGmZar/view?usp=sharing',
             null,
         ],
         2025 => [
@@ -172,6 +172,7 @@ globalThis.results = {
     }),
     procurementYears: groupedTransparencySections.find((section) => section.code === 'V').groups.map((group) => group.year),
     foiYears: groupedTransparencySections.find((section) => section.code === 'X').groups.map((group) => group.year),
+    proposedBudgetItems: groupedTransparencySections.find((section) => section.code === 'XI').items,
     marcReports,
 };`, context);
 
@@ -184,7 +185,7 @@ JS;
 
     expect($results['errors'])->toBe([]);
     expect($results['preserved'])->toBeTrue();
-    expect(array_column($results['navigation'], 'code'))->toBe(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']);
+    expect(array_column($results['navigation'], 'code'))->toBe(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']);
     expect(array_column($results['navigation'], 'title'))->toBe([
         'Institutional Mandate and Officials',
         'Annual Financial Reports',
@@ -196,11 +197,13 @@ JS;
         'Delivery Unit Performance Evaluation',
         'SALN Review and Compliance',
         'Freedom of Information',
+        'Proposed Budget',
     ]);
     expect(array_column($results['navigation'], 'href'))->toBe([
         '#agency-information', '#annual-reports', '#transparency-section-III', '#transparency-section-IV',
         '#transparency-section-V', '#transparency-section-VI', '#transparency-section-VII',
         '#transparency-section-VIII', '#transparency-section-IX', '#transparency-section-X',
+        '#transparency-section-XI',
     ]);
     expect($results['groups'])->toBe([
         ['year' => null, 'items' => [['label' => 'FOI Manual', 'href' => '/foi-manual.pdf']]],
@@ -211,8 +214,11 @@ JS;
         ]],
         ['year' => 2019, 'items' => [['label' => 'FY 2019 Report']]],
     ]);
-    expect($results['procurementYears'])->toBe([2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019]);
+    expect($results['procurementYears'])->toBe([2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019]);
     expect($results['foiYears'])->toBe([null, 2025, 2024, 2023, 2022, 2021]);
+    expect($results['proposedBudgetItems'])->toBe([
+        ['label' => 'NEMSU FY 2027 Proposed Budget', 'href' => 'https://drive.google.com/file/d/15yYd-0eMDCKlkkTOI76RWmADg7f3MbuS/view?usp=sharing'],
+    ]);
     expect(array_column($results['marcReports'], 'label'))->toBe(['2023 Scorecard', '2022 Scorecard', '2021 Scorecard', '2020 MARC I', '2019 MARC I']);
     expect(array_column($results['marcReports'], 'href'))->toBe([
         'https://drive.google.com/file/d/10WrHcpyg-LUlUIFT_fOIddiujYtmARDg/view?usp=sharing',
