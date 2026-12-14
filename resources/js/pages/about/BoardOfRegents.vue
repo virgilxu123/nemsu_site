@@ -5,12 +5,18 @@ import PageHero from '@/components/PageHero.vue';
 import PublicSiteLayout from '@/layouts/PublicSiteLayout.vue';
 import { home } from '@/routes';
 
+type BoardRepresentative = {
+    name: string;
+    designation: string;
+};
+
 type BoardMember = {
     id: string;
     name: string;
     designation: string;
     boardRole: string;
     photoUrl?: string | null;
+    representedBy?: BoardRepresentative;
 };
 
 type BoardLevel = {
@@ -51,45 +57,79 @@ const boardMembers: BoardMember[] = [
         id: 'chairperson',
         name: 'HON. RICMAR P. AQUINO, PhD',
         designation: 'Commissioner, CHED',
-        boardRole: 'Chairperson, NEMSU Board of Regents',
-        photoUrl: boardMemberPhoto('R.Aquino.png'),
+        boardRole: 'Chair-Designate, NEMSU',
+        photoUrl: boardMemberPhoto('aquino.png'),
     },
     {
         id: 'vice-chairperson',
         name: 'HON. NEMESIO G. LOAYON, PhD',
         designation: 'SUC President III, NEMSU',
-        boardRole: 'Vice Chairperson, NEMSU Board of Regents',
+        boardRole: 'Vice-Chairperson',
         photoUrl: boardMemberPhoto('loayon.png'),
     },
     {
         id: 'senate-representative',
         name: 'HON. SEN. EMMANUEL JOEL J. VILLANUEVA',
         designation:
-            'Chairman of Senate Committee on Higher, Technical, and Vocational Education',
+            'Chairperson, Senate Committee on Higher, Technical and Vocational Education',
         boardRole: 'Member',
         photoUrl: boardMemberPhoto('VILLANUEVA.png'),
+        representedBy: {
+            name: 'ATTY. MARNI F. ORTEGA',
+            designation: 'Senior Legislative Officer',
+        },
     },
     {
         id: 'house-representative',
-        name: 'HON. ROMEO S. MOMO',
-        designation: 'Chairman, House Committee on Higher Technical Education',
+        name: 'HON. REP. JUDE A. ACIDRE',
+        designation:
+            'Chairperson, House Committee on Higher Technical Education',
         boardRole: 'Member',
-        photoUrl: boardMemberPhoto('R.momo.png'),
+        photoUrl: boardMemberPhoto('acidre.png'),
+        representedBy: {
+            name: 'HON. CONG. ROMEO S. MOMO, SR.',
+            designation:
+                'Congressman, 1st District, Surigao del Sur\nRepresentative, Committee on Higher Technical Education\nHouse of Representatives, Quezon City',
+        },
     },
     {
         id: 'economy-and-planning-representative',
         name: 'HON. GEMIMA A. OLAM, EnP, CESO IV',
         designation:
-            'Regional Director, Department of Economy, Planning, and Development XIII',
+            'Regional Director, Department of Economy, Planning, and Development\nDEPDev Building, J. Rosales Avenue, Butuan City',
         boardRole: 'Member',
         photoUrl: boardMemberPhoto('olam.png'),
     },
     {
         id: 'dost-representative',
-        name: 'HON. NOEL M. AJOC',
-        designation: 'DOST Regional Director',
+        name: 'HON. NOEL M. AJOC, Met.E.',
+        designation:
+            'Regional Director, Department of Science and Technology XIII\nAmpayon, Butuan City',
         boardRole: 'Member',
         photoUrl: boardMemberPhoto('ajoc.png'),
+    },
+    {
+        id: 'faculty-representative',
+        name: 'HON. ATTY. GABRIEL L. TUDIO, CPA',
+        designation:
+            'President, Federation of Faculty Club Association\nNEMSU, Tandag City, Surigao del Sur',
+        boardRole: 'Member',
+        photoUrl: boardMemberPhoto('tudio.png'),
+    },
+    {
+        id: 'alumni-representative',
+        name: 'HON. NOEMI AIREEN M. ABRAHAM',
+        designation:
+            'President, Federation of Alumni Associations\nTagbina, Surigao del Sur',
+        boardRole: 'Member',
+        photoUrl: boardMemberPhoto('abraham.png'),
+    },
+    {
+        id: 'student-representative',
+        name: 'HON. CLARENCE JOY P. UBUAN',
+        designation: 'President, Federation of University Student Government',
+        boardRole: 'Member',
+        photoUrl: boardMemberPhoto('ubuan.png'),
     },
     {
         id: 'private-sector-representative-one',
@@ -100,38 +140,17 @@ const boardMembers: BoardMember[] = [
     },
     {
         id: 'private-sector-representative-two',
-        name: 'Vacant',
+        name: 'VACANT',
         designation: 'Private Sector Representative',
         boardRole: 'Member',
         photoUrl: null,
-    },
-    {
-        id: 'alumni-representative',
-        name: 'HON. JOHN FLOR B. RAMAS',
-        designation: 'President, Alumni Associations',
-        boardRole: 'Member',
-        photoUrl: boardMemberPhoto('ramas.png'),
-    },
-    {
-        id: 'faculty-representative',
-        name: 'HON. RUDYARD RYAN T. VERANO',
-        designation: 'President, Federation of Faculty Club Associations',
-        boardRole: 'Member',
-        photoUrl: boardMemberPhoto('verano.png'),
-    },
-    {
-        id: 'student-representative',
-        name: 'HON. CLARENCE UBUAN',
-        designation: 'President, Federation of University Student Government',
-        boardRole: 'Member',
-        photoUrl: boardMemberPhoto('Image_p54kaap54kaap54k.jpeg'),
     },
     {
         id: 'board-secretary',
         name: 'CATHERINE F. SALOMON, PhD(C)',
         designation: 'Board Secretary V',
         boardRole: 'Board Secretary',
-        photoUrl: boardMemberPhoto('Pasted image (2).png'),
+        photoUrl: boardMemberPhoto('salomon.png'),
     },
 ];
 
@@ -232,7 +251,7 @@ const boardLevels: BoardLevel[] = [
                                             "
                                             :src="member.photoUrl"
                                             :alt="member.name"
-                                            class="rounded-full object-cover"
+                                            class="rounded-full bg-white object-cover object-top dark:bg-slate-100"
                                             :class="level.portraitClass"
                                             loading="lazy"
                                             @error="
@@ -263,7 +282,7 @@ const boardLevels: BoardLevel[] = [
                                         </p>
 
                                         <p
-                                            class="mt-3 text-xs leading-5 break-words"
+                                            class="mt-3 text-xs leading-5 break-words whitespace-pre-line"
                                             :class="
                                                 levelIndex === 0
                                                     ? 'text-blue-100'
@@ -272,6 +291,30 @@ const boardLevels: BoardLevel[] = [
                                         >
                                             {{ member.designation }}
                                         </p>
+
+                                        <div
+                                            v-if="member.representedBy"
+                                            class="mt-4 rounded-lg border border-slate-200/80 bg-slate-50/80 px-3.5 py-3 text-center dark:border-white/10 dark:bg-white/5"
+                                        >
+                                            <p
+                                                class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
+                                            >
+                                                Represented by
+                                            </p>
+                                            <p
+                                                class="mt-1 text-xs leading-4 font-bold break-words text-slate-900 dark:text-white"
+                                            >
+                                                {{ member.representedBy.name }}
+                                            </p>
+                                            <p
+                                                class="mt-1 text-xs leading-4 break-words whitespace-pre-line text-slate-600 dark:text-slate-300"
+                                            >
+                                                {{
+                                                    member.representedBy
+                                                        .designation
+                                                }}
+                                            </p>
+                                        </div>
 
                                         <p
                                             class="mt-auto pt-5 text-xs leading-5 font-semibold tracking-wide uppercase"
